@@ -1,8 +1,17 @@
 // ALTERNATIVAS DO QUIZ
 
+// Habilidades praticadas. Toda pergunta aponta para uma delas em "skill".
+const skills = {
+    letras: "🔤 Letras parecidas",
+    sons: "🎵 Sons parecidos",
+    tonicidade: "⚡ Sílaba tônica",
+    separacao: "📝 Separação de palavras"
+}
+
 const questions = [
 // 🔡 Troca de letras parecidas (p/b, g/q)
     {
+        skill: "letras",
         question: "COMO ESCREVE?",
         audio: "audio/pato.opus",
         image: "assets/pato.jpeg",
@@ -14,6 +23,7 @@ const questions = [
         ]
     },
     {
+        skill: "letras",
         question: "COMO ESCREVE?",
         audio: "audio/bola.opus",
         image: "assets/bola.avif",
@@ -25,6 +35,7 @@ const questions = [
         ]
     },
     {
+        skill: "letras",
         question: "COMO ESCREVE?",
         audio: "audio/gato.opus",
         image: "assets/gato.jpeg",
@@ -36,6 +47,7 @@ const questions = [
         ]
     },
     {
+        skill: "letras",
         question: "COMO ESCREVE?",
         audio: "audio/queijo.opus",
         image: "assets/queijo.jpeg",
@@ -50,6 +62,7 @@ const questions = [
 
 // 🔊 Confusão de sons (s/z, rr/r, e/i, o/ô)
     {
+        skill: "sons",
         question: "COMO ESCREVE?",
         audio: "audio/casa.opus",
         image: "assets/casa.jpeg",
@@ -61,6 +74,7 @@ const questions = [
         ]
     },
     {
+        skill: "sons",
         question: "COMO ESCREVE?",
         audio: "audio/sapo.opus",
         image: "assets/sapo.jpeg",
@@ -72,6 +86,7 @@ const questions = [
         ]
     },
     {
+        skill: "sons",
         question: "COMO ESCREVE?",
         audio: "audio/rato.opus",
         image: "assets/rato.jpeg",
@@ -83,6 +98,7 @@ const questions = [
         ]
     },
     {
+        skill: "sons",
         question: "COMO ESCREVE?",
         audio: "audio/pente.opus",
         image: "assets/pente.jpeg",
@@ -94,6 +110,7 @@ const questions = [
         ]
     },
     {
+        skill: "sons",
         question: "COMO ESCREVE?",
         audio: "audio/bola.opus",
         image: "assets/bola.avif",
@@ -106,6 +123,7 @@ const questions = [
     },
 // 📖 Tonicidade / Palavras parecidas
     {
+        skill: "tonicidade",
         question: "COMO ESCREVE?",
         audio: "audio/janela.opus",
         image: "assets/janela.jpeg",
@@ -117,6 +135,7 @@ const questions = [
         ]
     },
     {
+        skill: "tonicidade",
         question: "COMO ESCREVE?",
         audio: "audio/banana.opus",
         image: "assets/banana.jpeg",
@@ -130,6 +149,7 @@ const questions = [
 
 // ✂️ Separação de palavras
     {
+        skill: "separacao",
         question: "COMO ESCREVE?",
         audio: "audio/uma_casa.opus",
         image: "assets/casa.jpeg",
@@ -141,6 +161,7 @@ const questions = [
         ]
     },
     {
+        skill: "separacao",
         question: "COMO ESCREVE?",
         audio: "audio/o_menino.opus",
         image: "assets/menino.jpeg",
@@ -152,3 +173,7 @@ const questions = [
         ]
     }
 ]
+
+if (typeof module !== 'undefined') {
+    module.exports = { questions, skills }
+}

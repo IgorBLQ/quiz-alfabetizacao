@@ -9,7 +9,7 @@ const statusBar = document.getElementById('status-bar')
 const progressText = document.getElementById('progress-text')
 const progressBar = document.getElementById('progress-bar')
 
-let shuffledQuestions, currentQuestionIndex, score
+let shuffledQuestions, currentQuestionIndex, score, results
 const player = new Audio()
 
 startButton.addEventListener('click', startGame)
@@ -29,6 +29,7 @@ function startGame() {
     shuffledQuestions = shuffle(questions)
     currentQuestionIndex = 0
     score = 0
+    results = []
     updateScore()
     statusBar.classList.remove('hide')
     questionContainerElement.classList.remove('hide')
@@ -110,7 +111,8 @@ function resetState() {
 
 function selectAnswer(e) {
     const selectedButton = e.target
-    const correct = selectedButton.dataset.correct
+    const correct = selectedButton.dataset.correct === 'true'
+    results.push({ question: shuffledQuestions[currentQuestionIndex], correct })
 
     Array.from(answersButtonsElement.children).forEach(button => {
         button.disabled = true
@@ -161,7 +163,18 @@ function endGame() {
 
     const finalScore = document.createElement("div")
     finalScore.id = "final-score"
-    finalScore.innerText = `Fim de jogo! Você acertou ${score} de ${shuffledQuestions.length}! 🎉`
+    const message = document.createElement("p")
+    message.innerText = `Fim de jogo! Você acertou ${score} de ${shuffledQuestions.length}! 🎉`
+    finalScore.appendChild(message)
+
+    const skillList = document.createElement("ul")
+    skillList.classList.add("skill-list")
+    Object.entries(summarizeBySkill(results)).forEach(([skill, { correct, total }]) => {
+        const item = document.createElement("li")
+        item.innerText = `${skills[skill]}: ${correct} de ${total}`
+        skillList.appendChild(item)
+    })
+    finalScore.appendChild(skillList)
 
     document.querySelector(".container").appendChild(finalScore)
 }

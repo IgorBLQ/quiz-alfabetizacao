@@ -157,6 +157,18 @@ body.wrong {
   color: #006400;
 }
 
+.skill-list {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  font-size: 1.1rem;
+  font-weight: normal;
+  line-height: 1.8;
+  color: #333;
+}
+
 .audio-btn {
   background-color: #2196F3;
   color: #fff;

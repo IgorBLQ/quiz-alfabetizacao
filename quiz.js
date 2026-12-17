@@ -12,6 +12,17 @@ function shuffle(list, random = Math.random) {
     return copy
 }
 
+// Soma acertos e total por habilidade. Cada resultado é { question, correct }.
+function summarizeBySkill(results) {
+    const summary = {}
+    results.forEach(({ question, correct }) => {
+        const entry = summary[question.skill] ??= { correct: 0, total: 0 }
+        entry.total++
+        if (correct) entry.correct++
+    })
+    return summary
+}
+
 if (typeof module !== 'undefined') {
-    module.exports = { shuffle }
+    module.exports = { shuffle, summarizeBySkill }
 }
