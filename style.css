@@ -19,6 +19,8 @@ body {
     justify-content: center;
     align-items: center;
     background-color: hsl(var(--hue), 100%, 20%);
+    transition: background-color 0.35s ease-out;
+    overflow-x: hidden;
 }
 
 body.correct {
@@ -66,7 +68,7 @@ body.wrong {
   background-color: #F5F5F5;
   color: #212121;
   cursor: pointer;
-  transition: transform 0.1s ease, background 0.2s ease;
+  transition: transform 0.15s ease-out, background-color 0.2s ease-out;
 }
 
 .btn:hover:enabled {
@@ -109,6 +111,7 @@ body.wrong {
 }
 
 .controls {
+    min-height: 60px;
     gap: 12px;
     flex-wrap: wrap;
     display: flex;
@@ -161,7 +164,7 @@ body.wrong {
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-  transition: background 0.3s ease;
+  transition: background-color 0.3s ease-out;
 }
 
 #score-display.updated {
@@ -241,6 +244,31 @@ button:focus-visible {
     opacity: 0;
     transform: translateY(16px);
   }
+}
+
+@keyframes question-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+
+@keyframes question-out {
+  to {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+}
+
+#question > *,
+#final-score {
+  animation: question-in 0.35s ease-out backwards;
+}
+
+.leaving #question-container,
+.leaving .feedback,
+.leaving .controls {
+  animation: question-out 0.25s ease-out forwards;
 }
 
 #answer-buttons .btn {

@@ -14,16 +14,28 @@ const progressBar = document.getElementById('progress-bar')
 let shuffledQuestions, currentQuestionIndex, score, results
 const player = new Audio()
 
+const container = document.getElementById('container')
+const LEAVE_DURATION = 250 // ms, igual à duração de "question-out" no style.css
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
 startButton.addEventListener('click', () => startGame(questions))
 retryButton.addEventListener('click', () => startGame(wrongQuestions(results)))
-nextButton.addEventListener('click', () =>{
+nextButton.addEventListener('click', () => {
+    nextButton.disabled = true // evita pular uma pergunta com clique duplo
+    container.classList.add('leaving')
+    setTimeout(goToNext, reducedMotion.matches ? 0 : LEAVE_DURATION)
+})
+
+function goToNext() {
+    container.classList.remove('leaving')
+    nextButton.disabled = false
     currentQuestionIndex++
     if (currentQuestionIndex < shuffledQuestions.length) {
         setNextQuestion()
     } else {
         endGame()
     }
-})
+}
 
 function startGame(questionList) {
     introElement.classList.add('hide')
