@@ -84,7 +84,7 @@ body.wrong {
 }
 
 .hide {
-    display: none;
+    display: none !important;
 }
 
 .question-img {
@@ -97,22 +97,31 @@ body.wrong {
   object-fit: contain;     
 }
 
-#score {
-  margin-top: 20px;
-  font-size: 1.4rem;
-  font-weight: bold;
-  text-align: center;
-  color: #333;
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.progress-info {
+  flex: 1;
+}
+
+.progress-info progress {
+  display: block;
+  width: 100%;
+  height: 14px;
+  margin-top: 6px;
+  accent-color: #1976D2;
 }
 
 #score-display {
-  position: absolute;
-  top: 10px;
-  right: 10px;
+  flex-shrink: 0;
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: #4CAF50; 
+  background: #2E7D32;
   color: #fff;
   font-size: 1.4rem;
   font-weight: bold;
@@ -123,13 +132,10 @@ body.wrong {
   transition: background 0.3s ease;
 }
 
-#score-display.hide {
-  display: none;
+#score-display.updated {
+  background: #1B5E20;
 }
 
-#score-display.updated {
-  background: #45a049; 
-}
 #final-score {
   margin-top: 20px;
   font-size: 1.4rem;

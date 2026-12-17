@@ -4,6 +4,9 @@ const questionContainerElement = document.getElementById('question-container')
 const questionElement = document.getElementById('question')
 const answersButtonsElement = document.getElementById('answer-buttons')
 const scoreDisplay = document.getElementById('score-display')
+const statusBar = document.getElementById('status-bar')
+const progressText = document.getElementById('progress-text')
+const progressBar = document.getElementById('progress-bar')
 
 let shuffledQuestions, currentQuestionIndex, score
 const player = new Audio()
@@ -26,7 +29,7 @@ function startGame() {
     currentQuestionIndex = 0
     score = 0
     updateScore()
-    scoreDisplay.classList.remove('hide')
+    statusBar.classList.remove('hide')
     questionContainerElement.classList.remove('hide')
     setNextQuestion()
 }
@@ -42,6 +45,9 @@ function updateScore() {
 
 function setNextQuestion() {
     resetState()
+    progressText.innerText = `Pergunta ${currentQuestionIndex + 1} de ${shuffledQuestions.length}`
+    progressBar.max = shuffledQuestions.length
+    progressBar.value = currentQuestionIndex + 1
     showQuestion(shuffledQuestions[currentQuestionIndex])
 }
 
@@ -139,6 +145,7 @@ function clearStatusClass(element) {
 function endGame() {
     resetState()
     questionContainerElement.classList.add('hide')
+    statusBar.classList.add('hide')
     startButton.innerText = 'Iniciar novamente'
     startButton.classList.remove('hide')
 
