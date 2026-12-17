@@ -18,8 +18,9 @@ nextButton.addEventListener('click', () =>{
 })
 
 function startGame() {
-    console.log('started')
     startButton.classList.add('hide')
+    const oldFinalScore = document.getElementById('final-score')
+    if (oldFinalScore) oldFinalScore.remove()
     shuffledQuestions = questions.sort(() => Math.random() - 0.5)
     currentQuestionIndex = 0
     score = 0
@@ -139,8 +140,6 @@ function endGame() {
     finalScore.id = "final-score"
     finalScore.innerText = `Fim de jogo! Você acertou ${score} de ${shuffledQuestions.length}! 🎉`
 
-    const oldFinalScore = document.getElementById("final-score")
-    if (oldFinalScore) oldFinalScore.remove()
     document.querySelector(".container").appendChild(finalScore)
 }
 
