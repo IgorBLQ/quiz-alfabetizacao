@@ -21,7 +21,7 @@ function startGame() {
     startButton.classList.add('hide')
     const oldFinalScore = document.getElementById('final-score')
     if (oldFinalScore) oldFinalScore.remove()
-    shuffledQuestions = questions.sort(() => Math.random() - 0.5)
+    shuffledQuestions = shuffle(questions)
     currentQuestionIndex = 0
     score = 0
     updateScore()
@@ -72,7 +72,7 @@ function showQuestion(question) {
         questionElement.appendChild(text)
     }
 
-    const shuffledAnswers = question.answers.sort(() => Math.random() - 0.5)
+    const shuffledAnswers = shuffle(question.answers)
     shuffledAnswers.forEach(answer => {
         const button = document.createElement('button')
         button.innerText = answer.text
