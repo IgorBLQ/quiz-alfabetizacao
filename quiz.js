@@ -23,6 +23,10 @@ function summarizeBySkill(results) {
     return summary
 }
 
+function wrongQuestions(results) {
+    return results.filter(result => !result.correct).map(result => result.question)
+}
+
 if (typeof module !== 'undefined') {
-    module.exports = { shuffle, summarizeBySkill }
+    module.exports = { shuffle, summarizeBySkill, wrongQuestions }
 }

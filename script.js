@@ -1,5 +1,6 @@
 const startButton = document.getElementById('start-btn')
 const nextButton = document.getElementById('next-btn')
+const retryButton = document.getElementById('retry-btn')
 const questionContainerElement = document.getElementById('question-container')
 const questionElement = document.getElementById('question')
 const answersButtonsElement = document.getElementById('answer-buttons')
@@ -12,7 +13,8 @@ const progressBar = document.getElementById('progress-bar')
 let shuffledQuestions, currentQuestionIndex, score, results
 const player = new Audio()
 
-startButton.addEventListener('click', startGame)
+startButton.addEventListener('click', () => startGame(questions))
+retryButton.addEventListener('click', () => startGame(wrongQuestions(results)))
 nextButton.addEventListener('click', () =>{
     currentQuestionIndex++
     if (currentQuestionIndex < shuffledQuestions.length) {
@@ -22,11 +24,12 @@ nextButton.addEventListener('click', () =>{
     }
 })
 
-function startGame() {
+function startGame(questionList) {
     startButton.classList.add('hide')
+    retryButton.classList.add('hide')
     const oldFinalScore = document.getElementById('final-score')
     if (oldFinalScore) oldFinalScore.remove()
-    shuffledQuestions = shuffle(questions)
+    shuffledQuestions = shuffle(questionList)
     currentQuestionIndex = 0
     score = 0
     results = []
@@ -158,8 +161,9 @@ function endGame() {
     resetState()
     questionContainerElement.classList.add('hide')
     statusBar.classList.add('hide')
-    startButton.innerText = 'Iniciar novamente'
+    startButton.innerText = 'JOGAR DE NOVO'
     startButton.classList.remove('hide')
+    retryButton.classList.toggle('hide', wrongQuestions(results).length === 0)
 
     const finalScore = document.createElement("div")
     finalScore.id = "final-score"
