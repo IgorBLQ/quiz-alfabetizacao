@@ -160,7 +160,7 @@ const questions = [
     {
         question: "COMO ESCREVE?",
         audio: "audio/bola.opus",
-        image: "assets/bola.jpeg",
+        image: "assets/bola.avif",
         answers: [
             {text: 'Bola', correct: true},
             {text: 'Pola', correct: false},     // BOLA
@@ -240,7 +240,7 @@ const questions = [
     {
         question: "COMO ESCREVE?",
         audio: "audio/bola.opus",
-        image: "assets/bola.jpeg",
+        image: "assets/bola.avif",
         answers: [
             {text: 'Bola', correct: true},
             {text: 'Bôla', correct: false},     // BOLA 
