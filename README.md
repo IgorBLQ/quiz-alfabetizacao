@@ -1,10 +1,10 @@
 # 🎯 Quiz de Leitura e Escrita
 
-Feito para apoiar o desenvolvimento de estudante com dificuldades específicas, de forma interativa e prática.
+Feito para apoiar, de forma interativa e prática, um estudante autista nível 2 do 3º ano do ensino fundamental da rede pública municipal do Recife. O estudante tinha dificuldades na escrita e na leitura: sílabas tônicas, letras parecidas e confusão fonética.
 
 **▶️ [Jogar agora](https://igorblq.github.io/quiz-alfabetizacao/)**
 
-O estudante vê uma imagem, ouve a palavra e escolhe como ela se escreve.
+No jogo, o estudante vê uma imagem, ouve a palavra e escolhe como ela se escreve.
 
 ## O que o quiz trabalha
 
