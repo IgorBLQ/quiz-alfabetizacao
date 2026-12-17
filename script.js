@@ -6,6 +6,7 @@ const answersButtonsElement = document.getElementById('answer-buttons')
 const scoreDisplay = document.getElementById('score-display')
 
 let shuffledQuestions, currentQuestionIndex, score
+const player = new Audio()
 
 startButton.addEventListener('click', startGame)
 nextButton.addEventListener('click', () =>{
@@ -49,13 +50,11 @@ function showQuestion(question) {
 
     if (question.audio) {
         const audioBtn = document.createElement("button")
-        audioBtn.innerText = "🔊"
+        audioBtn.innerText = "🔊 OUVIR"
         audioBtn.classList.add("btn", "audio-btn")
-        audioBtn.addEventListener("click", () => {
-            const audio = new Audio(question.audio)
-            audio.play()
-        })
+        audioBtn.addEventListener("click", () => playAudio(question.audio))
         questionElement.appendChild(audioBtn)
+        playAudio(question.audio)
     }
 
     if (question.image) {
@@ -85,7 +84,14 @@ function showQuestion(question) {
     })
 }
 
+function playAudio(src) {
+    player.src = src
+    // O navegador pode bloquear ou interromper o som; o botão continua disponível.
+    player.play().catch(() => {})
+}
+
 function resetState() {
+    player.pause()
     clearStatusClass(document.body)
     nextButton.classList.add('hide')
     while (answersButtonsElement.firstChild) {
