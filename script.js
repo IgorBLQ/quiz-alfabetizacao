@@ -71,7 +71,7 @@ function showQuestion(question) {
     if (question.image) {
         const img = document.createElement("img")
         img.src = question.image
-        img.alt = question.question || "Questão"
+        img.alt = question.answers.find(answer => answer.correct).text
         img.classList.add("question-img")
         questionElement.appendChild(img)
     }
@@ -141,6 +141,7 @@ function selectAnswer(e) {
     const isLast = currentQuestionIndex + 1 === shuffledQuestions.length
     nextButton.innerText = isLast ? 'VER RESULTADO' : 'PRÓXIMA'
     nextButton.classList.remove('hide')
+    nextButton.focus()
 }
 
 function setStatusClass(element, correct) {

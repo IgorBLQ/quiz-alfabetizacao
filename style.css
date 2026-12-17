@@ -182,3 +182,18 @@ body.wrong {
 .audio-btn:hover {
   background-color: #1976D2;
 }
+
+button:focus-visible {
+  outline: 4px solid #FFB300;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+}
