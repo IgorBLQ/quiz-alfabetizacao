@@ -10,7 +10,11 @@ let shuffledQuestions, currentQuestionIndex, score
 startButton.addEventListener('click', startGame)
 nextButton.addEventListener('click', () =>{
     currentQuestionIndex++
-    setNextQuestion()
+    if (currentQuestionIndex < shuffledQuestions.length) {
+        setNextQuestion()
+    } else {
+        endGame()
+    }
 })
 
 function startGame() {
@@ -106,11 +110,9 @@ function selectAnswer(e) {
     Array.from(answersButtonsElement.children).forEach(button => {
         setStatusClass(button, button.dataset.correct)
     })
-    if (shuffledQuestions.length > currentQuestionIndex + 1) {
+    const isLast = currentQuestionIndex + 1 === shuffledQuestions.length
+    nextButton.innerText = isLast ? 'VER RESULTADO' : 'PRÓXIMA'
     nextButton.classList.remove('hide')
-    } else {
-        endGame()
-    }
 }
 
 function setStatusClass(element, correct) {
@@ -128,6 +130,7 @@ function clearStatusClass(element) {
 }
 
 function endGame() {
+    resetState()
     questionContainerElement.classList.add('hide')
     startButton.innerText = 'Iniciar novamente'
     startButton.classList.remove('hide')
