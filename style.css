@@ -31,34 +31,36 @@ body.wrong {
 .container {
     position: relative;
     width: 800px;
-    max-width: 80%;
+    max-width: 100%;
+    margin: 16px;
     background-color: white;
-    border-radius: 5px;
-    padding: 10px;
+    border-radius: 16px;
+    padding: 24px;
     box-shadow: 0 0 10px 2px;
 }
 
 .btn-grid {
     display: grid;
-    grid-template-columns: repeat(2, auto);
+    grid-template-columns: repeat(2, 1fr);
     gap: 10px;
     margin: 20px 0;
 }
 
 .btn {
-  font-size: 1.4rem;          
-  padding: 16px 24px;         
-  min-width: 180px;           
-  min-height: 60px;           
-  margin: 8px;               
-  border-radius: 12px;        
+  font-size: 1.4rem;
+  padding: 16px 24px;
+  min-height: 60px;
+  border: 2px solid #B0BEC5;
+  border-radius: 12px;
+  background-color: #F5F5F5;
+  color: #212121;
   cursor: pointer;
   transition: transform 0.1s ease, background 0.2s ease;
 }
 
-.btn:hover {
-  transform: scale(1.05);     
-  background-color: #dddddd;     
+.btn:hover:enabled {
+  transform: scale(1.03);
+  background-color: #E0E0E0;
 }
 
 .btn:disabled {
@@ -84,6 +86,11 @@ body.wrong {
   text-align: center;
 }
 
+#question {
+  text-align: center;
+  font-size: 1.2rem;
+}
+
 .start-btn, .next-btn {
     font-size: 1.5rem;
     font-weight: bold;
@@ -91,6 +98,7 @@ body.wrong {
 }
 
 .controls {
+    gap: 12px;
     flex-wrap: wrap;
     display: flex;
     justify-content: center;
@@ -102,13 +110,13 @@ body.wrong {
 }
 
 .question-img {
-  display: block;         
-  margin: 0 auto 16px;     
-  max-width: 200px;        
-  max-height: 200px;      
-  width: auto;             
-  height: auto;            
-  object-fit: contain;     
+  display: block;
+  margin: 0 auto 16px;
+  max-width: 200px;
+  max-height: 200px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 .status-bar {
@@ -171,7 +179,7 @@ body.wrong {
 }
 
 .audio-btn {
-  background-color: #2196F3;
+  background-color: #1565C0;
   color: #fff;
   font-size: 1rem;
   padding: 8px 12px;
@@ -179,8 +187,18 @@ body.wrong {
   border-radius: 8px;
 }
 
-.audio-btn:hover {
-  background-color: #1976D2;
+.audio-btn:hover:enabled {
+  background-color: #0D47A1;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 16px;
+  }
+
+  .btn-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 button:focus-visible {
@@ -193,7 +211,7 @@ button:focus-visible {
     transition: none !important;
   }
 
-  .btn:hover {
+  .btn:hover:enabled {
     transform: none;
   }
 }
