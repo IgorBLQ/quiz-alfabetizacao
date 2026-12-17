@@ -204,9 +204,26 @@ body.wrong {
   background-color: #0D47A1;
 }
 
-@media (max-width: 480px) and (orientation: portrait) {
+/* Celulares: menos espaço vazio, para caber tudo sem rolar a página. */
+@media (max-width: 480px), (max-height: 500px) {
+  .status-bar,
+  .feedback,
+  .question-img,
+  .audio-btn {
+    margin-bottom: 8px;
+  }
+
   .btn-grid {
-    grid-template-columns: minmax(0, 1fr);
+    margin: 12px 0;
+  }
+
+  .audio-btn {
+    min-height: 44px;
+  }
+
+  #score-display {
+    width: 44px;
+    height: 44px;
   }
 }
 
@@ -223,14 +240,16 @@ body.wrong {
     margin: 0;
   }
 
-  .status-bar,
-  .feedback {
-    margin-bottom: 8px;
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px 24px;
   }
 
-  #score-display {
-    width: 44px;
-    height: 44px;
+  .feedback {
+    margin: 0;
   }
 }
 

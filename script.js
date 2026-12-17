@@ -196,5 +196,5 @@ function endGame() {
     })
     finalScore.appendChild(skillList)
 
-    document.querySelector(".controls").before(finalScore)
+    document.querySelector(".footer").before(finalScore)
 }
