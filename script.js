@@ -4,6 +4,7 @@ const questionContainerElement = document.getElementById('question-container')
 const questionElement = document.getElementById('question')
 const answersButtonsElement = document.getElementById('answer-buttons')
 const scoreDisplay = document.getElementById('score-display')
+const feedbackElement = document.getElementById('feedback')
 const statusBar = document.getElementById('status-bar')
 const progressText = document.getElementById('progress-text')
 const progressBar = document.getElementById('progress-bar')
@@ -98,6 +99,7 @@ function playAudio(src) {
 
 function resetState() {
     player.pause()
+    feedbackElement.innerText = ''
     clearStatusClass(document.body)
     nextButton.classList.add('hide')
     while (answersButtonsElement.firstChild) {
@@ -121,8 +123,16 @@ function selectAnswer(e) {
 
     setStatusClass(document.body, correct)
     Array.from(answersButtonsElement.children).forEach(button => {
-        setStatusClass(button, button.dataset.correct)
+        if (button.dataset.correct) {
+            button.classList.add('correct')
+        } else if (button === selectedButton) {
+            button.classList.add('wrong')
+        }
     })
+    const answer = shuffledQuestions[currentQuestionIndex].answers.find(a => a.correct)
+    feedbackElement.innerText = correct
+        ? '✅ Muito bem!'
+        : `❌ Quase! O certo é: ${answer.text}`
     const isLast = currentQuestionIndex + 1 === shuffledQuestions.length
     nextButton.innerText = isLast ? 'VER RESULTADO' : 'PRÓXIMA'
     nextButton.classList.remove('hide')

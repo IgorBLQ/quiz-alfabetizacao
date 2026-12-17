@@ -61,14 +61,27 @@ body.wrong {
   background-color: #dddddd;     
 }
 
+.btn:disabled {
+  cursor: default;
+  transform: none;
+}
+
 .btn.correct {
-  background-color: #4CAF50;
+  background-color: #2E7D32;
   color: #fff;
 }
 
 .btn.wrong {
-  background-color: #f44336;
+  background-color: #C62828;
   color: #fff;
+}
+
+.feedback {
+  min-height: 1.5em;
+  margin: 0 0 16px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-align: center;
 }
 
 .start-btn, .next-btn {
