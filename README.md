@@ -1,8 +1,8 @@
-# 🎯 Quiz de Leitura e Escrita
+# Quiz de Leitura e Escrita
 
 Feito para apoiar, de forma interativa e prática, um estudante autista nível 2 do 3º ano do ensino fundamental da rede pública municipal do Recife. O estudante tinha dificuldades na escrita e na leitura: sílabas tônicas, letras parecidas e confusão fonética.
 
-**▶️ [Jogar agora](https://igorblq.github.io/quiz-alfabetizacao/)**
+**[Jogar agora](https://igorblq.github.io/quiz-alfabetizacao/)**
 
 No jogo, o estudante vê uma imagem, ouve a palavra e escolhe como ela se escreve.
 
@@ -10,13 +10,13 @@ No jogo, o estudante vê uma imagem, ouve a palavra e escolhe como ela se escrev
 
 ### 📖 Leitura
 
-- ⚡ **Sílabas tônicas:** dificuldade em colocar a sílaba tônica no lugar correto.
-- 🔤 **Letras parecidas:** confusão entre letras de traço semelhante (p/b, g/q).
-- 🎵 **Confusão fonética:** dificuldades com sons (s/z, o/ô, e/i, ss, rr).
+- **Sílabas tônicas:** dificuldade em colocar a sílaba tônica no lugar correto.
+- **Letras parecidas:** confusão entre letras de traço semelhante (p/b, g/q).
+- **Confusão fonética:** dificuldades com sons (s/z, o/ô, e/i, ss, rr).
 
 ### ✍️ Escrita
 
-- 📝 **Separação de palavras:** não separa corretamente palavras, especialmente com artigos, conjunções e pronomes curtos.
+- **Separação de palavras:** não separa corretamente palavras, especialmente com artigos, conjunções e pronomes curtos.
 
 ## Recursos
 

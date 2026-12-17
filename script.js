@@ -63,7 +63,7 @@ function showQuestion(question) {
 
     if (question.audio) {
         const audioBtn = document.createElement("button")
-        audioBtn.innerText = "🔊 OUVIR"
+        audioBtn.innerText = "OUVIR"
         audioBtn.classList.add("btn", "audio-btn")
         audioBtn.addEventListener("click", () => playAudio(question.audio))
         questionElement.appendChild(audioBtn)
@@ -138,8 +138,8 @@ function selectAnswer(e) {
     })
     const answer = shuffledQuestions[currentQuestionIndex].answers.find(a => a.correct)
     feedbackElement.innerText = correct
-        ? '✅ Muito bem!'
-        : `❌ Quase! O certo é: ${answer.text}`
+        ? 'Muito bem!'
+        : `Quase! O certo é: ${answer.text}`
     const isLast = currentQuestionIndex + 1 === shuffledQuestions.length
     nextButton.innerText = isLast ? 'VER RESULTADO' : 'PRÓXIMA'
     nextButton.classList.remove('hide')
@@ -171,7 +171,7 @@ function endGame() {
     const finalScore = document.createElement("div")
     finalScore.id = "final-score"
     const message = document.createElement("p")
-    message.innerText = `Fim de jogo! Você acertou ${score} de ${shuffledQuestions.length}! 🎉`
+    message.innerText = `Fim de jogo! Você acertou ${score} de ${shuffledQuestions.length}!`
     finalScore.appendChild(message)
 
     const skillList = document.createElement("ul")

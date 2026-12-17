@@ -2,14 +2,14 @@
 
 // Habilidades praticadas. Toda pergunta aponta para uma delas em "skill".
 const skills = {
-    letras: "🔤 Letras parecidas",
-    sons: "🎵 Sons parecidos",
-    tonicidade: "⚡ Sílaba tônica",
-    separacao: "📝 Separação de palavras"
+    letras: "Letras parecidas",
+    sons: "Sons parecidos",
+    tonicidade: "Sílaba tônica",
+    separacao: "Separação de palavras"
 }
 
 const questions = [
-// 🔡 Troca de letras parecidas (p/b, g/q)
+// Troca de letras parecidas (p/b, g/q)
     {
         skill: "letras",
         question: "COMO ESCREVE?",
@@ -60,7 +60,7 @@ const questions = [
     },
 
 
-// 🔊 Confusão de sons (s/z, rr/r, e/i, o/ô)
+// Confusão de sons (s/z, rr/r, e/i, o/ô)
     {
         skill: "sons",
         question: "COMO ESCREVE?",
@@ -121,7 +121,7 @@ const questions = [
             {text: 'Bóla', correct: false}
         ]
     },
-// 📖 Tonicidade / Palavras parecidas
+// Tonicidade / Palavras parecidas
     {
         skill: "tonicidade",
         question: "COMO ESCREVE?",
@@ -147,7 +147,7 @@ const questions = [
         ]
     },
 
-// ✂️ Separação de palavras
+// Separação de palavras
     {
         skill: "separacao",
         question: "COMO ESCREVE?",
