@@ -93,6 +93,7 @@ function showQuestion(question) {
             button.dataset.correct = answer.correct
         }
         button.addEventListener("click", selectAnswer)
+        button.style.setProperty('--order', answersButtonsElement.children.length)
         answersButtonsElement.appendChild(button)
     })
 }

@@ -236,8 +236,21 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+@keyframes option-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+#answer-buttons .btn {
+  animation: option-in 0.35s ease-out backwards;
+  animation-delay: calc(0.15s + var(--order, 0) * 0.08s);
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
+    animation: none !important;
     transition: none !important;
   }
 
