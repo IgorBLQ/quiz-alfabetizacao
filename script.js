@@ -6,6 +6,7 @@ const questionElement = document.getElementById('question')
 const answersButtonsElement = document.getElementById('answer-buttons')
 const scoreDisplay = document.getElementById('score-display')
 const feedbackElement = document.getElementById('feedback')
+const introElement = document.getElementById('intro')
 const statusBar = document.getElementById('status-bar')
 const progressText = document.getElementById('progress-text')
 const progressBar = document.getElementById('progress-bar')
@@ -25,6 +26,7 @@ nextButton.addEventListener('click', () =>{
 })
 
 function startGame(questionList) {
+    introElement.classList.add('hide')
     startButton.classList.add('hide')
     retryButton.classList.add('hide')
     const oldFinalScore = document.getElementById('final-score')

@@ -39,6 +39,11 @@ body.wrong {
     box-shadow: 0 0 10px 2px;
 }
 
+.intro {
+    text-align: center;
+    font-size: 1.2rem;
+}
+
 .btn-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
